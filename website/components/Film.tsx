@@ -81,8 +81,10 @@ export default function Film() {
       const mid = Math.round(line.length * 0.4);
       // the name sits on the horizon to the right of the tower: 0.343 screen widths from its centre, 0.252 screen heights below the roof
       const em = parseFloat(text.style.fontSize) || 0;
-      const cx = (x + iw * FOCUS) / ratio + (w / ratio) * 0.343, cy = at(mid) / ratio + (h / ratio) * 0.252;
-      text.style.scale = String(1 + 0.45 * gsap.utils.clamp(0, 1, sf / 30)); // zooms in as the page scrolls
+      // on a phone there is no sky beside the tower, so the name stands over it, half behind the roof
+      const tall = w < h;
+      const cx = (x + iw * FOCUS) / ratio + (tall ? 0 : (w / ratio) * 0.343), cy = at(mid) / ratio + (tall ? -0.18 * em : (h / ratio) * 0.252);
+      text.style.scale = String(1 + (tall ? 0.15 : 0.45) * gsap.utils.clamp(0, 1, sf / 30)); // zooms in as the page scrolls
       text.style.translate = `${cx - w / ratio / 2}px ${cy - 0.036 * em - Math.max(0, sf) * h / ratio * 0.012}px`;
     }
 
@@ -90,7 +92,7 @@ export default function Film() {
       ratio = Math.min(devicePixelRatio, 2);
       w = bg.width = fg.width = bg.clientWidth * ratio;
       h = bg.height = fg.height = bg.clientHeight * ratio;
-      text.style.fontSize = `${(w / ratio) * 0.075}px`; // starts small on the horizon, then grows while scrolling
+      text.style.fontSize = `${(w / ratio) * (w < h ? 0.17 : 0.075)}px`; // starts small on the horizon, then grows while scrolling
       draw();
     }
 
@@ -107,8 +109,8 @@ export default function Film() {
 
     const mm = gsap.matchMedia();
     mm.add(MOTION, () => {
-      // a coarse film first, then the frames in between
-      for (const step of [8, 4, 2, 1]) for (let i = step; i < FRAMES; i += step) if (!images[i]) load(i);
+      // a coarse film first, then the frames in between (phones skip every other frame to halve the download)
+      for (const step of innerWidth < 768 ? [8, 4, 2] : [8, 4, 2, 1]) for (let i = step; i < FRAMES; i += step) if (!images[i]) load(i);
       // the tower goes up while the empty #build stretch scrolls; the camera goes in over the content that follows
       ScrollTrigger.create({
         trigger: "#journey", start: "top top", end: "bottom bottom",
@@ -135,7 +137,7 @@ export default function Film() {
       <canvas ref={back} className="absolute inset-0 size-full bg-cover bg-[42%_0%]" style={{ backgroundImage: `url(${src(0)})` }} />
       {/* the line box is one cap-height tall, so the tower covers a fixed share of the letters */}
       <p ref={word} className="absolute inset-x-0 top-0 text-center text-[20vw] leading-[.72] font-[family-name:var(--font-wide)] font-semibold tracking-[-.01em] text-shell/60 opacity-0 transition-opacity duration-700 [text-shadow:0_2px_36px_rgba(20,30,50,.35)]">
-        <span className="block -translate-y-[45%] pr-[.06em]"><span className="relative inline-block">SANSUN<span className="absolute top-full right-0 mt-[.2em] -mr-[.8em] text-[.2em] leading-none font-medium tracking-[.8em] whitespace-nowrap">RESIDENCES</span></span></span>
+        <span className="block -translate-y-[45%] pr-[.06em]"><span className="relative inline-block">SANSUN<span className="absolute top-full right-0 max-sm:hidden mt-[.2em] -mr-[.8em] text-[.2em] leading-none font-medium tracking-[.8em] whitespace-nowrap">RESIDENCES</span></span></span>
       </p>
       <canvas ref={front} className="absolute inset-0 size-full" />
       <div className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-night/80" />
