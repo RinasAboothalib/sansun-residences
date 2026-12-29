@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Manrope, Pinyon_Script } from "next/font/google";
+import { Inter, Instrument_Serif, Montserrat } from "next/font/google";
 import "./globals.css";
 
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
-const pinyon = Pinyon_Script({ variable: "--font-pinyon", weight: "400", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const wide = Montserrat({ variable: "--font-wide", weight: "600", subsets: ["latin"] });
+const serif = Instrument_Serif({ variable: "--font-instrument", weight: "400", style: ["normal", "italic"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "The Sansun Residences — Tangalle, Sri Lanka",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} ${pinyon.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${serif.variable} ${wide.variable} antialiased`}>
       <body className="font-sans">{children}</body>
     </html>
   );

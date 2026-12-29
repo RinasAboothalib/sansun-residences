@@ -4,13 +4,16 @@
   --color-night: #1c1916;
   --color-shell: #f2ede4;
   --color-dune: #e8cdab;
-  --font-sans: var(--font-manrope);
-  --font-curve: var(--font-pinyon);
+  --color-gold: #d4ac3f;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-instrument);
 }
 
 html { background: var(--color-night); }
-body { background: transparent; color: var(--color-shell); font-weight: 400; overflow-x: clip; }
+body { background: transparent; color: var(--color-shell); font-weight: 300; overflow-x: clip; }
 
-/* the one curved word inside a Manrope headline */
-.curve { font-family: var(--font-curve); font-weight: 400; font-size: 1.28em; line-height: .7; letter-spacing: 0; margin-left: .12em; color: var(--color-dune); }
-.display { font-weight: 300; letter-spacing: -.05em; line-height: .98; text-wrap: balance; }
+/* Instrument Serif for headings; one italic gold word per headline */
+.curve { font-family: var(--font-instrument); font-style: italic; font-weight: 400; margin-left: .06em; color: var(--color-gold); }
+.display { font-family: var(--font-instrument); font-weight: 400; letter-spacing: -.02em; line-height: .98; text-wrap: balance; }
+
+@keyframes note { from { opacity: 0; transform: translateY(20px); } }

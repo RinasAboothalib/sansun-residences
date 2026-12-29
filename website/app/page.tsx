@@ -1,9 +1,19 @@
 import Image from "next/image";
+import AmenityCarousel from "@/components/AmenityCarousel";
 import Film from "@/components/Film";
 import Mark from "@/components/Mark";
+import Nav from "@/components/Nav";
 import Motion from "@/components/Motion";
 import Plans from "@/components/Plans";
 
+// where "Request an introduction" is sent; the guide still lists contact details as unconfirmed
+const INTRO_EMAIL = "";
+const PILLARS = [
+  ["Privacy", "Private lifts, no public lobby, no signage."],
+  ["Space", "Homes of 380–598 sqm, gardens up to 273 sqm."],
+  ["Unscripted care", "Butler service that anticipates, never performs."],
+  ["Two horizons", "East homes face sunrise; west homes face sunset."],
+];
 const FIGURES = [
   { value: 30, label: "Private homes", place: "left-[4vw] top-[4%]", drift: 0.1 },
   { value: 9, label: "All-butler suites", place: "right-[4vw] top-[22%] md:right-[22vw]", drift: 0.28 },
@@ -39,20 +49,24 @@ export default function Home() {
   return (
     <>
       <Film />
+      <Nav />
       <main className="relative z-10">
         <div id="journey">
+          <span id="top" />
+          <div id="build" aria-hidden="true" className="h-[300vh] max-md:h-[220vh]" />
+          <div id="beat" aria-hidden="true" className="h-[80vh]" /> {/* then the name has the screen to itself for a moment */} {/* the name stands alone while the tower goes up */}
           <section className="relative flex h-svh flex-col justify-end px-[4vw] pb-[5vh]">
             <h1 className="sr-only">The Sansun Residences, Tangalle, Sri Lanka</h1>
             <div className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
               <p className="display text-[clamp(2.6rem,6vw,6rem)]">Where the day begins <br className="max-md:hidden" />and ends <span className="curve">at home</span></p>
-              <p className="max-w-[30ch] text-sm leading-relaxed text-shell/90 md:text-base">Thirty private residences on a river-mouth peninsula in Tangalle, Sri Lanka.</p>
             </div>
+            <a href="#vision" aria-label="Scroll to the vision" className="absolute bottom-[3vh] left-1/2 grid size-10 -translate-x-1/2 place-items-center rounded-full border border-shell/50 transition-colors hover:bg-shell hover:text-night max-md:hidden">↓</a>
           </section>
 
           <section className="relative h-[230vh]" aria-label="The building in figures">
             {FIGURES.map((f) => (
               <div key={f.label} data-drift={f.drift} className={`absolute w-[38vw] border-l border-shell/50 pl-5 md:w-[17vw] ${f.place}`}>
-                <p className="flex items-baseline gap-2 text-[clamp(3.4rem,9vw,9rem)] leading-none font-light tracking-[-.06em] tabular-nums">
+                <p className="flex items-baseline gap-2 font-serif text-[clamp(3.4rem,9vw,9rem)] leading-none tracking-[-.03em] tabular-nums">
                   <span data-count={f.value}>{f.value}</span>
                   {f.unit && <span className="text-base tracking-normal">{f.unit}</span>}
                 </p>
@@ -61,7 +75,7 @@ export default function Home() {
             ))}
           </section>
 
-          <section className="px-[4vw] pb-[70vh]">
+          <section id="location" className="px-[4vw] pb-[70vh]">
             <p data-rise className="display max-w-[24ch] text-[clamp(2rem,4.6vw,4.6rem)] leading-[1.08] md:ml-[14vw]">
               <span className="block">Oceanfront pool, rooftop club,</span>
               <span className="block">roof garden, gymnasium,</span>
@@ -71,7 +85,7 @@ export default function Home() {
             <ol className="mt-[24vh] border-b border-shell/30">
               {NEARBY.map(([name, facts]) => (
                 <li key={name} data-rise className="grid grid-cols-2 items-end gap-6 border-t border-shell/30 pt-10 pb-6 md:grid-cols-[1fr_1fr] md:pl-[14vw]">
-                  <h2 className="text-4xl font-light tracking-tight md:text-6xl">{name}</h2>
+                  <h2 className="font-serif text-4xl md:text-6xl">{name}</h2>
                   <p className="text-sm leading-relaxed md:text-base">{facts[0]}<br />{facts[1]}</p>
                 </li>
               ))}
@@ -85,6 +99,19 @@ export default function Home() {
             </h2>
           </section>
         </div>
+
+        <section id="vision" className="bg-night/70 px-[4vw] py-[16vh]">
+          <p className="text-[11px] tracking-[.3em] text-shell/60 uppercase">By introduction</p>
+          <h2 data-rise className="display mt-6 max-w-[16ch] text-[clamp(2.6rem,6.4vw,6.6rem)]">A <span className="curve">private</span> address, not a public resort</h2>
+          <dl className="mt-[10vh] grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {PILLARS.map(([name, note]) => (
+              <div key={name} data-rise className="border-t border-shell/30 pt-6">
+                <dt className="font-serif text-3xl">{name}</dt>
+                <dd className="mt-3 max-w-[26ch] leading-relaxed text-shell/85">{note}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         <section id="residences" className="px-[4vw] pt-[24vh] pb-[16vh]">
           <h2 data-rise className="display text-[clamp(2.6rem,6.4vw,6.6rem)]">
@@ -122,40 +149,34 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="amenities" className="relative bg-night motion-safe:h-[620vh]" aria-label="Amenities">
-          <div className="overflow-hidden motion-safe:sticky motion-safe:top-0 motion-safe:h-svh">
-            <div id="wheel" aria-hidden="true" className="absolute top-1/2 left-1/2 size-0 motion-reduce:hidden">
-              {[...AMENITIES, ...AMENITIES].map(([img], i) => (
-                <div key={i} className="absolute h-[24vmin] w-[30vmin] overflow-hidden">
-                  <Image src={`/img/${img}.webp`} alt="" fill className="object-cover" />
-                </div>
-              ))}
-            </div>
-            <ul id="notes" className="motion-safe:absolute motion-safe:inset-0 motion-reduce:grid motion-reduce:gap-16 motion-reduce:py-32">
-              {AMENITIES.map(([img, name, note]) => (
-                <li key={img} className="grid place-content-center justify-items-center px-[12vw] text-center motion-safe:absolute motion-safe:inset-0">
-                  <h2 className="display text-[clamp(2.8rem,7vw,7.5rem)]">{name}</h2>
-                  <p className="mt-6 max-w-[34ch] text-balance text-base leading-relaxed text-shell/85 md:text-lg">{note}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <AmenityCarousel items={AMENITIES} />
 
-        <section className="bg-night px-[4vw] py-[18vh]">
+        <section id="developer" className="bg-night px-[4vw] py-[18vh]">
           <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
             <h2 className="display text-[clamp(2.4rem,5.4vw,5.6rem)]">Built by people who <span className="curve">have done it before</span></h2>
             <p className="max-w-[48ch] leading-relaxed text-shell/85">Katana Developments and Katana Asia, founded in 2004 and led by Sherman Lim, with work across Malaysia, Cambodia, Thailand and Sri Lanka. Architecture by ATTIC Studio, Singapore.</p>
           </div>
           <ul className="mt-[10vh] grid grid-cols-2 gap-4 lg:grid-cols-4">
             {PROJECTS.map(([img, name, city]) => (
-              <li key={img}>
-                <Image src={`/img/${img}.webp`} alt="" width={470} height={440} className="aspect-[4/5] w-full object-cover" />
+              <li key={img} data-project className="group">
+                <div className="relative overflow-hidden">
+                  <Image src={`/img/${img}.webp`} alt="" width={470} height={440} className="aspect-[4/5] w-full object-cover contrast-[1.06] saturate-[1.1] transition-transform duration-[1400ms] ease-out group-hover:scale-105" />
+                  {/* one warm grade over four different photographs, and a shadow to seat the caption */}
+                  <div className="absolute inset-0 bg-[#d4ac3f]/10 mix-blend-soft-light" />
+                  <div className="absolute inset-0 bg-linear-to-t from-night/50 via-transparent to-transparent" />
+                </div>
                 <h3 className="mt-4">{name}</h3>
                 <p className="text-sm text-shell/70">{city}</p>
               </li>
             ))}
           </ul>
+        </section>
+
+        <section id="invitation" className="bg-night px-[4vw] pb-[10vh] text-center">
+          <p className="text-[11px] tracking-[.3em] text-shell/60 uppercase">By introduction</p>
+          <h2 className="display mt-6 text-[clamp(2.6rem,7vw,7rem)]">Request an <span className="curve">introduction</span></h2>
+          <p className="mx-auto mt-6 max-w-[34ch] leading-relaxed text-shell/85">Viewings are private and by appointment.</p>
+          <a href={INTRO_EMAIL ? `mailto:${INTRO_EMAIL}?subject=Introduction%20request` : "#invitation"} className="mt-10 inline-block rounded-full bg-shell px-8 py-3 text-night transition-colors hover:bg-gold">Request an introduction</a>
         </section>
 
         <footer className="bg-night px-[4vw] pt-[8vh] pb-8">

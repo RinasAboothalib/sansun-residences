@@ -28,7 +28,7 @@ export default function Plans() {
           loading="eager" className="max-h-full w-full object-contain transition-opacity duration-500 starting:opacity-0" />
       </div>
       <p aria-live="polite" className="flex flex-wrap items-baseline gap-x-5">
-        <span className="text-4xl font-light tracking-tight md:text-5xl">{plan.size}</span>
+        <span className="font-serif text-4xl md:text-5xl">{plan.size}</span>
         <span className="text-sm text-shell/75">{plan.feet}</span>
       </p>
     </div>

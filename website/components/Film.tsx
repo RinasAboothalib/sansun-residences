@@ -2,12 +2,14 @@
 
 import { useRef } from "react";
 import { preload } from "react-dom";
-import { gsap, useGSAP, MOTION } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP, MOTION } from "@/lib/gsap";
 import roofline from "@/lib/roofline.json";
 
-const FRAMES = 96;
+const BUILD = 96; // the tower going up, from the construction reel
+const FILM = 96; // then the camera goes in, from the original film
+const FRAMES = BUILD + FILM;
 const FOCUS = 0.42; // the tower and the room both sit a little left of centre
-const src = (i: number) => `/frames/f${String(i).padStart(3, "0")}.webp`;
+const src = (i: number) => `/frames/${i < BUILD ? "c" : "f"}${String(i < BUILD ? i : i - BUILD).padStart(3, "0")}.webp`;
 
 /** Fixed background: the film is scrubbed by #journey, with the wordmark standing behind the tower. */
 export default function Film() {
@@ -22,7 +24,8 @@ export default function Film() {
     const b = bg.getContext("2d")!, f = fg.getContext("2d")!;
     const state = { frame: 0 };
     const images: HTMLImageElement[] = [];
-    let w = 0, h = 0, ratio = 1;
+    let w = 0, h = 0, ratio = 1, named = false;
+    let intro: gsap.core.Tween | undefined;
 
     const ready = (i: number) => images[i]?.complete && images[i].naturalWidth > 0;
 
@@ -42,7 +45,10 @@ export default function Film() {
       b.globalAlpha = 1;
 
       // dusk grade outside, lifting as the camera enters the room
-      const dusk = 1 - gsap.utils.clamp(0, 1, (state.frame - 52) / 20);
+      const sf = state.frame - BUILD; // frames into the original film; negative while the tower is still going up
+      // the construction reel carries its own day and night; it eases into the dusk look the film opens on
+      const rb = (a: number, z: number) => gsap.utils.clamp(0, 1, (state.frame - a) / (z - a));
+      const dusk = state.frame < BUILD ? rb(80, 95) : 1 - gsap.utils.clamp(0, 1, (sf - 52) / 20);
       if (dusk > 0) {
         const g = b.createLinearGradient(0, 0, 0, h);
         g.addColorStop(0, "#7f93a8"); g.addColorStop(0.42, "#f0c39a"); g.addColorStop(1, "#5a4636");
@@ -52,18 +58,20 @@ export default function Film() {
       }
 
       // darker while small text crosses the bright facade, clear again once inside
-      const ramp = (from: number, to: number) => gsap.utils.clamp(0, 1, (state.frame - from) / (to - from));
+      const ramp = (from: number, to: number) => gsap.utils.clamp(0, 1, (sf - from) / (to - from));
       b.globalAlpha = 0.46 * ramp(4, 24) * (1 - ramp(74, 88));
       b.fillStyle = "#1c1916"; b.fillRect(0, 0, w, h);
       b.globalAlpha = 1;
 
       // everything below the skyline is painted again in front of the wordmark
-      const inFront = i < roofline.length - 1;
+      // the skyline is only traced for the original film, so the name only exists once the tower is finished
+      const n0 = i - BUILD, inFront = n0 >= 0 && n0 < roofline.length - 1, mr = mix;
       f.clearRect(0, 0, w, h);
-      text.style.visibility = inFront ? "visible" : "hidden";
+      text.style.opacity = inFront ? "1" : "0";
+      if (inFront !== named && intro) { named = inFront; if (inFront) intro.restart(); } // rises from behind the sea each time the finished tower appears
       if (!inFront) return;
-      const line = roofline[i], next = roofline[i + 1];
-      const at = (n: number) => y + (line[n] + (next[n] - line[n]) * mix) * ih;
+      const line = roofline[n0], next = roofline[n0 + 1];
+      const at = (n: number) => y + (line[n] + (next[n] - line[n]) * mr) * ih;
       f.save();
       f.beginPath(); f.moveTo(x, h);
       line.forEach((_, n) => f.lineTo(x + (n / (line.length - 1)) * iw, at(n)));
@@ -71,17 +79,18 @@ export default function Film() {
       f.drawImage(bg, 0, 0);
       f.restore();
       const mid = Math.round(line.length * 0.4);
-      text.style.translate = `0 ${at(mid) / ratio - state.frame * h / ratio * 0.012}px`;
+      // the name sits on the horizon to the right of the tower: 0.343 screen widths from its centre, 0.252 screen heights below the roof
+      const em = parseFloat(text.style.fontSize) || 0;
+      const cx = (x + iw * FOCUS) / ratio + (w / ratio) * 0.343, cy = at(mid) / ratio + (h / ratio) * 0.252;
+      text.style.scale = String(1 + 0.45 * gsap.utils.clamp(0, 1, sf / 30)); // zooms in as the page scrolls
+      text.style.translate = `${cx - w / ratio / 2}px ${cy - 0.036 * em - Math.max(0, sf) * h / ratio * 0.012}px`;
     }
 
     function size() {
       ratio = Math.min(devicePixelRatio, 2);
       w = bg.width = fg.width = bg.clientWidth * ratio;
       h = bg.height = fg.height = bg.clientHeight * ratio;
-      // as wide as the screen allows, but never taller than the sky above the roof (720 = film height)
-      const cssW = w / ratio, cssH = h / ratio, film = Math.max(cssW / (1280 / 720), cssH);
-      const roof = roofline[0][Math.round(roofline[0].length * 0.4)] * film;
-      text.style.fontSize = `${Math.min(cssW * 0.225, (roof * 0.9) / (0.72 * 0.7))}px`;
+      text.style.fontSize = `${(w / ratio) * 0.075}px`; // starts small on the horizon, then grows while scrolling
       draw();
     }
 
@@ -100,11 +109,18 @@ export default function Film() {
     mm.add(MOTION, () => {
       // a coarse film first, then the frames in between
       for (const step of [8, 4, 2, 1]) for (let i = step; i < FRAMES; i += step) if (!images[i]) load(i);
-      gsap.to(state, {
-        frame: FRAMES - 1, ease: "none", onUpdate: draw,
-        scrollTrigger: { trigger: document.getElementById("journey"), start: "top top", end: "bottom bottom", scrub: 0.8 },
+      // the tower goes up while the empty #build stretch scrolls; the camera goes in over the content that follows
+      ScrollTrigger.create({
+        trigger: "#journey", start: "top top", end: "bottom bottom",
+        onUpdate: () => {
+          const journey = document.getElementById("journey")!, y = scrollY - journey.offsetTop, build = document.getElementById("build")!.offsetHeight, total = journey.offsetHeight - innerHeight;
+          const beat = document.getElementById("beat")!.offsetHeight; // the film holds on the finished tower while the name rises, before anything else arrives
+          const target = y <= build ? (y / build) * BUILD : BUILD + (Math.max(0, y - build - beat) / (total - build - beat)) * (FRAMES - 1 - BUILD);
+          gsap.to(state, { frame: gsap.utils.clamp(0, FRAMES - 1, target), duration: 0.8, ease: "power2.out", overwrite: true, onUpdate: draw });
+        },
       });
-      gsap.from(text.firstElementChild, { yPercent: 60, opacity: 0, duration: 1.8, ease: "power3.out", delay: 0.2 });
+      // the name grows out from behind the forest and the sea (the foreground canvas hides whatever is below the horizon)
+      intro = gsap.from(text.firstElementChild, { yPercent: 140, scale: 0.6, opacity: 0, transformOrigin: "50% 100%", duration: 2.4, ease: "power3.out", paused: true }); // starts below the horizon, where the sea hides it
     });
     // the finished room falls out of focus behind the floor plans
     gsap.fromTo("#veil", { opacity: 0 }, {
@@ -118,8 +134,8 @@ export default function Film() {
     <div ref={root} className="fixed inset-x-0 top-0 h-lvh overflow-hidden" aria-hidden="true">
       <canvas ref={back} className="absolute inset-0 size-full bg-cover bg-[42%_0%]" style={{ backgroundImage: `url(${src(0)})` }} />
       {/* the line box is one cap-height tall, so the tower covers a fixed share of the letters */}
-      <p ref={word} className="absolute inset-x-0 top-0 text-center text-[20vw] leading-[.72] font-medium tracking-[-.06em] text-shell invisible">
-        <span className="block -translate-y-[70%] pr-[.06em]">SANSUN</span>
+      <p ref={word} className="absolute inset-x-0 top-0 text-center text-[20vw] leading-[.72] font-[family-name:var(--font-wide)] font-semibold tracking-[-.01em] text-shell/60 opacity-0 transition-opacity duration-700 [text-shadow:0_2px_36px_rgba(20,30,50,.35)]">
+        <span className="block -translate-y-[45%] pr-[.06em]"><span className="relative inline-block">SANSUN<span className="absolute top-full right-0 mt-[.2em] -mr-[.8em] text-[.2em] leading-none font-medium tracking-[.8em] whitespace-nowrap">RESIDENCES</span></span></span>
       </p>
       <canvas ref={front} className="absolute inset-0 size-full" />
       <div className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-night/80" />
