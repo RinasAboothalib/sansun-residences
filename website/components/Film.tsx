@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { preload } from "react-dom";
 import { gsap, ScrollTrigger, useGSAP, MOTION } from "@/lib/gsap";
 import roofline from "@/lib/roofline.json";
-import lead from "@/lib/lead.json"; // canopy line of the empty-land frame
 
 const BUILD = 96; // the tower going up, from the construction reel
 const FILM = 96; // then the camera goes in, from the original film
@@ -27,6 +26,7 @@ export default function Film() {
     const images: HTMLImageElement[] = [];
     let w = 0, h = 0, ratio = 1, named = false;
     let intro: gsap.core.Tween | undefined;
+    const mask = new Image(); mask.onload = () => draw(); mask.src = "/lead-mask.png";
 
     const ready = (i: number) => images[i]?.complete && images[i].naturalWidth > 0;
 
@@ -71,13 +71,14 @@ export default function Film() {
       // before the build starts the name fills the empty sky, then fades as the first frames play
       const fade = i < BUILD ? 1 - gsap.utils.clamp(0, 1, state.frame / 14) : 0;
       text.style.opacity = inFront ? "1" : String(fade);
-      if (fade) { text.style.scale = "2.1"; text.style.translate = `${-0.116 * w / ratio}px ${(h / ratio) * (0.49 - state.frame * 0.025)}px`; } // half-hidden by the treetops
+      if (fade) { text.style.scale = "1.9"; text.style.translate = `${-0.116 * w / ratio}px ${(h / ratio) * (0.64 - state.frame * 0.04)}px`; } // on the building plot, behind the palms, lifting as the page scrolls
       if (inFront !== named && intro) { named = inFront; if (inFront) intro.restart(); } // rises from behind the sea each time the finished tower appears
       if (!inFront) {
-        if (i < BUILD) { // trees painted over the name
-          f.save(); f.beginPath(); f.moveTo(x, h);
-          lead.forEach((v, n) => f.lineTo(x + (n / (lead.length - 1)) * iw, y + v * ih));
-          f.lineTo(x + iw, h); f.closePath(); f.clip(); f.drawImage(bg, 0, 0); f.restore();
+        if (i < BUILD) { // the palms in front of the plot are painted over the foot of the name
+          if (mask.complete) { // mask = every palm and everything below the horizon except the open ground the name stands on
+            f.drawImage(mask, x, y, iw, ih);
+            f.globalCompositeOperation = "source-in"; f.drawImage(bg, 0, 0); f.globalCompositeOperation = "source-over";
+          }
         }
         return;
       }
@@ -148,8 +149,8 @@ export default function Film() {
     <div ref={root} className="fixed inset-x-0 top-0 h-lvh overflow-hidden" aria-hidden="true">
       <canvas ref={back} className="absolute inset-0 size-full bg-cover bg-[42%_0%]" style={{ backgroundImage: `url(${src(0)})` }} />
       {/* the line box is one cap-height tall, so the tower covers a fixed share of the letters */}
-      <p ref={word} className="absolute inset-x-0 top-0 text-center text-[20vw] leading-[.72] font-[family-name:var(--font-wide)] font-semibold tracking-[-.01em] text-shell/60 opacity-0 transition-opacity duration-700 [text-shadow:0_2px_36px_rgba(20,30,50,.35)]">
-        <span className="block -translate-y-[45%] pr-[.06em]"><span className="relative inline-block">SANSUN<span className="absolute top-full right-0 max-sm:hidden mt-[.2em] -mr-[.8em] text-[.2em] leading-none font-medium tracking-[.8em] whitespace-nowrap">RESIDENCES</span></span></span>
+      <p ref={word} className="absolute inset-x-0 top-0 text-center text-[20vw] leading-[.72] font-serif font-normal tracking-[.24em] text-white opacity-0 transition-opacity duration-700 [text-shadow:0_2px_36px_rgba(20,30,50,.35)]">
+        <span className="block -translate-y-[45%] pr-[.24em]"><span className="relative inline-block">SANSUN<span className="absolute top-full right-0 max-sm:hidden mt-[.2em] -mr-[.8em] text-[.2em] leading-none font-sans font-medium tracking-[.8em] whitespace-nowrap">RESIDENCES</span></span></span>
       </p>
       <canvas ref={front} className="absolute inset-0 size-full" />
       <div className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-night/80" />
