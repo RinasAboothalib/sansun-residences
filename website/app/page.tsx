@@ -1,5 +1,6 @@
 import Image from "next/image";
 import AmenityCarousel from "@/components/AmenityCarousel";
+import StackingCards from "@/components/StackingCards";
 import Film from "@/components/Film";
 import Mark from "@/components/Mark";
 import Nav from "@/components/Nav";
@@ -156,20 +157,10 @@ export default function Home() {
             <h2 className="display text-[clamp(2.4rem,5.4vw,5.6rem)]">Built by people who <span className="curve">have done it before</span></h2>
             <p className="max-w-[48ch] leading-relaxed text-shell/85">Katana Developments and Katana Asia, founded in 2004 and led by Sherman Lim, with work across Malaysia, Cambodia, Thailand and Sri Lanka. Architecture by ATTIC Studio, Singapore.</p>
           </div>
-          <ul className="mt-[10vh] grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {PROJECTS.map(([img, name, city]) => (
-              <li key={img} data-project className="group">
-                <div className="relative overflow-hidden">
-                  <Image src={`/img/${img}.webp`} alt="" width={470} height={440} className="aspect-[4/5] w-full object-cover contrast-[1.06] saturate-[1.1] transition-transform duration-[1400ms] ease-out group-hover:scale-105" />
-                  {/* one warm grade over four different photographs, and a shadow to seat the caption */}
-                  <div className="absolute inset-0 bg-[#d4ac3f]/10 mix-blend-soft-light" />
-                  <div className="absolute inset-0 bg-linear-to-t from-night/50 via-transparent to-transparent" />
-                </div>
-                <h3 className="mt-4">{name}</h3>
-                <p className="text-sm text-shell/70">{city}</p>
-              </li>
-            ))}
-          </ul>
+          <StackingCards className="mx-auto mt-[8vh] max-w-[1040px]" top={88} items={PROJECTS.map(([img, name, city]) => ({
+            label: name, tag: city, title: name, description: `Delivered by Katana Developments in ${city}.`,
+            meta: [{ label: "City", value: city }, { label: "Developer", value: "Katana" }], image: { src: `/img/${img}.webp`, alt: name },
+          }))} />
         </section>
 
         <section id="invitation" className="bg-night px-[4vw] pb-[10vh] text-center">

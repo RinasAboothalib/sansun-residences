@@ -37,13 +37,6 @@ export default function Motion() {
           scrollTrigger: { trigger: el, start: "top 90%", end: "top 45%", scrub: 0.6 },
         });
       });
-      // developer projects: each picture is unveiled upward while it settles, then its caption follows
-      gsap.utils.toArray<HTMLElement>("[data-project]").forEach((el, i) => {
-        gsap.timeline({ scrollTrigger: { trigger: el, start: "top 88%" }, delay: (i % 4) * 0.12 })
-          .from(el.firstElementChild, { clipPath: "inset(100% 0 0 0)", duration: 1.1, ease: "power3.out" })
-          .from(el.querySelector("img"), { scale: 1.3, duration: 1.6, ease: "power3.out" }, "<")
-          .from(el.querySelectorAll("h3, p"), { y: 20, opacity: 0, stagger: 0.08, duration: 0.6, ease: "power2.out" }, "-=0.7");
-      });
       // the pool opens from a framed picture to the full screen
       gsap.fromTo("#pool", { clipPath: "inset(24% 14% 24% 14%)" }, {
         clipPath: "inset(0% 0% 0% 0%)", ease: "none",
