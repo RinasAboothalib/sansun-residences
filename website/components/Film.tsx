@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { preload } from "react-dom";
 import { gsap, ScrollTrigger, useGSAP, MOTION } from "@/lib/gsap";
 import roofline from "@/lib/roofline.json";
+import lead from "@/lib/lead.json"; // canopy line of the empty-land frame
 
 const BUILD = 96; // the tower going up, from the construction reel
 const FILM = 96; // then the camera goes in, from the original film
@@ -67,9 +68,19 @@ export default function Film() {
       // the skyline is only traced for the original film, so the name only exists once the tower is finished
       const n0 = i - BUILD, inFront = n0 >= 0 && n0 < roofline.length - 1, mr = mix;
       f.clearRect(0, 0, w, h);
-      text.style.opacity = inFront ? "1" : "0";
+      // before the build starts the name fills the empty sky, then fades as the first frames play
+      const fade = i < BUILD ? 1 - gsap.utils.clamp(0, 1, state.frame / 14) : 0;
+      text.style.opacity = inFront ? "1" : String(fade);
+      if (fade) { text.style.scale = "2.1"; text.style.translate = `${-0.116 * w / ratio}px ${(h / ratio) * (0.49 - state.frame * 0.025)}px`; } // half-hidden by the treetops
       if (inFront !== named && intro) { named = inFront; if (inFront) intro.restart(); } // rises from behind the sea each time the finished tower appears
-      if (!inFront) return;
+      if (!inFront) {
+        if (i < BUILD) { // trees painted over the name
+          f.save(); f.beginPath(); f.moveTo(x, h);
+          lead.forEach((v, n) => f.lineTo(x + (n / (lead.length - 1)) * iw, y + v * ih));
+          f.lineTo(x + iw, h); f.closePath(); f.clip(); f.drawImage(bg, 0, 0); f.restore();
+        }
+        return;
+      }
       const line = roofline[n0], next = roofline[n0 + 1];
       const at = (n: number) => y + (line[n] + (next[n] - line[n]) * mr) * ih;
       f.save();
@@ -123,6 +134,7 @@ export default function Film() {
       });
       // the name grows out from behind the forest and the sea (the foreground canvas hides whatever is below the horizon)
       intro = gsap.from(text.firstElementChild, { yPercent: 140, scale: 0.6, opacity: 0, transformOrigin: "50% 100%", duration: 2.4, ease: "power3.out", paused: true }); // starts below the horizon, where the sea hides it
+      if (state.frame < 1) intro.play(); // on load the name rises from behind the trees the same way
     });
     // the finished room falls out of focus behind the floor plans
     gsap.fromTo("#veil", { opacity: 0 }, {
