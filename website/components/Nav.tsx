@@ -55,7 +55,6 @@ export default function Nav() {
         </nav>
 
         <div className="ml-auto flex items-center gap-6">
-          <a href="#invitation" className={`font-semibold max-md:hidden ${link}`}>Contact Us</a>
           <a href="#invitation" className="border border-white/40 bg-white/20 px-4 py-2 text-center font-semibold whitespace-nowrap text-white backdrop-blur-md transition-colors hover:bg-white/35">Contact Us</a>
         </div>
       </div>
