@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Mark from "@/components/Mark";
 
 // layout follows stayawhile.com: spaced capitals with a dropdown on the left, quiet link + solid gold button right
-const LINKS = [["Amenities", "#amenities"], ["Location", "#location"]];
+const LINKS = [["Amenities", "#amenities"]];
 const RESIDENCES = [["Floor plans", "#residences"], ["Room views", "#residences"], ["Care", "#care"]];
 const link = "transition-colors hover:text-gold focus-visible:text-gold";
 

@@ -71,7 +71,11 @@ export default function Film() {
       // before the build starts the name fills the empty sky, then fades as the first frames play
       const fade = i < BUILD ? 1 - gsap.utils.clamp(0, 1, state.frame / 14) : 0;
       text.style.opacity = inFront ? "1" : String(fade);
-      if (fade) { text.style.scale = "1.9"; text.style.translate = `${-0.116 * w / ratio}px ${(h / ratio) * (0.64 - state.frame * 0.04)}px`; } // on the building plot, behind the palms, lifting as the page scrolls
+      if (fade) { // a phone is tall and narrow: the name fits the width, centred, and its foot is just behind the near palms
+        const tallScreen = w < h;
+        text.style.scale = tallScreen ? "1.2" : "1.9";
+        text.style.translate = `${tallScreen ? 0 : -0.116 * w / ratio}px ${(h / ratio) * ((tallScreen ? 0.625 : 0.64) - state.frame * 0.04)}px`;
+      } // on the building plot, behind the palms, lifting as the page scrolls
       if (inFront !== named && intro) { named = inFront; if (inFront) intro.restart(); } // rises from behind the sea each time the finished tower appears
       if (!inFront) {
         if (i < BUILD) { // the palms in front of the plot are painted over the foot of the name

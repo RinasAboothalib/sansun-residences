@@ -105,11 +105,11 @@ function Card({ item, index, count, onBring, onOpen, zoom, shade }: { item: Stac
         </button>
 
         <div className="grid flex-1 @3xl:grid-cols-[1fr_auto]">
-          <div className="flex min-w-0 flex-col p-5 @3xl:p-8 @3xl:pr-10">
-            <h3 className="font-serif text-[26px] leading-[1.1] text-balance @3xl:text-[40px]">{item.title}</h3>
-            {item.description && <p className="mt-3 max-w-[46ch] text-[15px] leading-relaxed text-pretty text-shell/65">{item.description}</p>}
+          <div className="flex min-w-0 flex-col p-4 @3xl:p-8 @3xl:pr-10">
+            <h3 className="font-serif text-[24px] leading-[1.1] text-balance @3xl:text-[40px]">{item.title}</h3>
+            {item.description && <p className="mt-2 max-w-[46ch] text-[14px] @3xl:mt-3 @3xl:text-[15px] leading-relaxed text-pretty text-shell/65">{item.description}</p>}
             {item.meta && item.meta.length > 0 && (
-              <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 @3xl:mt-auto @3xl:pt-8">
+              <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 @max-3xl:hidden @3xl:mt-auto @3xl:pt-8">
                 {item.meta.map((f) => (
                   <div key={f.label} className="min-w-0">
                     <dt className="text-[12px] text-shell/45">{f.label}</dt>
