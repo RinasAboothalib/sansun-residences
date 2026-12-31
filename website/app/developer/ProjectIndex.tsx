@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 
 type Project = { img: string; name: string; city: string };
 
@@ -21,12 +21,15 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
 
   const p = open === null ? null : projects[open];
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <ol className="-mx-[4vw] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[4vw] pb-6 md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
         {projects.map((c, i) => (
-          <li key={c.img} className={`group w-[74vw] shrink-0 snap-center sm:w-[46vw] md:w-auto ${i % 2 ? "md:mt-[12vh]" : ""}`}>
+          <motion.li key={c.img}
+            initial={{ opacity: 0, y: 80, clipPath: "inset(12% 0% 0% 0%)" }} whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
+            viewport={{ once: true, amount: 0.25 }} transition={{ duration: 1, delay: (i % 4) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className={`group w-[74vw] shrink-0 snap-center sm:w-[46vw] md:w-auto ${i % 2 ? "md:mt-[12vh]" : ""}`}>
             <button type="button" onClick={() => setOpen(i)} aria-label={`${c.name}, ${c.city}: view details`} className="relative block aspect-[1172/1672] w-full cursor-pointer overflow-hidden text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-gold">
-              <Image src={`/img/${c.img}.webp`} alt="" fill sizes="(min-width:768px) 24vw, 74vw" className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105" />
+              <Image src={`/img/${c.img}.webp`} alt="" fill sizes="(min-width:768px) 24vw, 74vw" className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105 starting:scale-110" />
               <span className="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-transparent" />
               {/* a fine frame draws in on hover */}
               <span aria-hidden="true" className="absolute inset-3 border border-white/0 transition-[border-color,inset] duration-700 group-hover:inset-4 group-hover:border-white/60 group-focus-visible:border-white/60" />
@@ -38,7 +41,7 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
                 </span>
               </span>
             </button>
-          </li>
+          </motion.li>
         ))}
       </ol>
 
@@ -95,7 +98,7 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </MotionConfig>
   );
 }
 
