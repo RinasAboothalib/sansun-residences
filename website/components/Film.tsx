@@ -141,10 +141,10 @@ export default function Film() {
       intro = gsap.from(text.firstElementChild, { yPercent: 140, scale: 0.6, opacity: 0, transformOrigin: "50% 100%", duration: 2.4, ease: "power3.out", paused: true }); // starts below the horizon, where the sea hides it
       if (state.frame < 1) intro.play(); // on load the name rises from behind the trees the same way
     });
-    // the finished room falls out of focus behind the floor plans
+    // the finished room falls out of focus behind the vision text
     gsap.fromTo("#veil", { opacity: 0 }, {
       opacity: 1, ease: "none",
-      scrollTrigger: { trigger: document.getElementById("residences"), start: "top bottom", end: "top 30%", scrub: true },
+      scrollTrigger: { trigger: document.getElementById("vision"), start: "top bottom", end: "top 30%", scrub: true },
     });
     return () => watch.disconnect();
   }, { scope: root });

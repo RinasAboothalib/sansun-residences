@@ -25,7 +25,7 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
       <ol className="-mx-[4vw] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[4vw] pb-6 md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
         {projects.map((c, i) => (
           <motion.li key={c.img}
-            initial={{ opacity: 0, y: 80, clipPath: "inset(12% 0% 0% 0%)" }} whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
+            initial={{ opacity: 0, y: 80 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }} transition={{ duration: 1, delay: (i % 4) * 0.12, ease: [0.22, 1, 0.36, 1] }}
             className={`group w-[74vw] shrink-0 snap-center sm:w-[46vw] md:w-auto ${i % 2 ? "md:mt-[12vh]" : ""}`}>
             <button type="button" onClick={() => setOpen(i)} aria-label={`${c.name}, ${c.city}: view details`} className="relative block aspect-[1172/1672] w-full cursor-pointer overflow-hidden text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-gold">
