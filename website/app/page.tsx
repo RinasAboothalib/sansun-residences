@@ -1,12 +1,8 @@
 import Image from "next/image";
-import AmenityCarousel from "@/components/AmenityCarousel";
 import Film from "@/components/Film";
 import Footer from "@/components/Footer";
-import Gallery from "@/components/Gallery";
-import { Location, Overview, Pricing, Progress } from "@/components/Sections";
 import Link from "next/link";
 import Motion from "@/components/Motion";
-import Plans from "@/components/Plans";
 
 const PILLARS = [
   ["Privacy", "Private lifts, no public lobby, no signage."],
@@ -25,19 +21,6 @@ const NEARBY = [
   ["nature", ["Yala National Park", "Coastal birdlife and river kayaking"]],
   ["arrival", ["Southern Expressway", "Mattala International Airport"]],
 ] as const;
-const ROOMS = [
-  ["p11-1", "Living and dining", "Open plan, facing the ocean"],
-  ["p11-0", "Bedroom", "Opens to the coast"],
-  ["p08-1", "Balconies", "Planted on every floor"],
-];
-const AMENITIES = [
-  ["p10-1", "Arrival", "A covered drop-off leads into an enclosed lobby and concierge."],
-  ["p10-0", "Pool", "8 × 30 metres, with a 393 sqm deck facing the beach."],
-  ["p09-0", "Gymnasium", "120 sqm, fully enclosed on the ground floor."],
-  ["p09-1", "Yoga pavilion", "68 sqm, covered and cooled by the ocean breeze."],
-  ["p08-0", "Roof garden", "905 sqm open to the sky, for both ends of the day."],
-  ["p10-2", "Rooftop club", "A 120 sqm function room with sunset views."],
-];
 
 export default function Home() {
   return (
@@ -106,30 +89,6 @@ export default function Home() {
           </dl>
         </section>
 
-        <Overview />
-
-        <section id="residences" className="px-[4vw] pt-[24vh] pb-[16vh]">
-          <h2 data-rise className="display text-[clamp(2.6rem,6.4vw,6.6rem)]">
-            <span className="block">Three bedrooms.</span>
-            <span className="block">Room to <span className="curve">breathe</span></span>
-          </h2>
-          <div className="mt-[12vh] grid gap-16 md:grid-cols-[1.7fr_1fr] md:gap-0">
-            <div className="md:sticky md:top-[10vh] md:grid md:h-[80vh] md:grid-cols-[1fr_8vw] md:items-center">
-              <Plans />
-              <div aria-hidden="true" className="relative mx-4 hidden h-px bg-shell/40 before:absolute before:-top-[3px] before:left-0 before:size-[7px] before:rounded-full before:bg-shell md:block" />
-            </div>
-            <ul id="rooms" className="grid gap-4 scroll-mt-24">
-              {ROOMS.map(([img, name, note]) => (
-                <li key={img} className="border border-shell/25 bg-night/35 p-4">
-                  <Image src={`/img/${img}.webp`} alt="" width={900} height={760} className="aspect-[5/4] w-full object-cover" />
-                  <h3 className="mt-5 text-xl">{name}</h3>
-                  <p className="mt-1 text-sm text-shell/75">{note}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         <section id="care" className="relative h-[220vh]">
           <div className="sticky top-0 h-svh overflow-hidden">
             <div id="pool" className="absolute inset-0">
@@ -144,17 +103,19 @@ export default function Home() {
           </div>
         </section>
 
-        <AmenityCarousel items={AMENITIES} />
-
-        <section id="gallery" className="scroll-mt-20 px-[4vw] py-[12vh]">
-          <p className="text-[11px] tracking-[.3em] text-shell/60 uppercase">Gallery</p>
-          <h2 data-rise className="display mt-6 mb-12 max-w-[18ch] text-[clamp(2.2rem,5vw,5rem)]">Look <span className="curve">closer</span></h2>
-          <Gallery />
+        <section aria-label="Explore" className="px-[4vw] py-[12vh]">
+          <ul className="border-b border-shell/25">
+            {[["Residences", "/residences", "Overview, floor plans and pricing"], ["Amenities", "/amenities", "Pool, gymnasium, yoga pavilion and roof garden"], ["Gallery", "/gallery", "Interiors, exterior and facilities"], ["Location", "/location", "Map, surroundings and progress"]].map(([n, href, note]) => (
+              <li key={n} className="border-t border-shell/25">
+                <Link href={href} className="group grid grid-cols-[1fr_auto] items-baseline gap-4 py-6 focus-visible:outline-2 focus-visible:outline-gold md:grid-cols-[1fr_1fr_auto]">
+                  <span className="display text-[clamp(2rem,5vw,4.4rem)] transition-colors group-hover:text-gold">{n}</span>
+                  <span className="text-sm text-shell/70 max-md:order-3 max-md:col-span-2">{note}</span>
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-2">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
-
-        <Location />
-        <Pricing />
-        <Progress />
 
         <section id="developer" className="bg-night px-[4vw] py-[18vh]">
           <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">

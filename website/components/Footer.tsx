@@ -9,7 +9,7 @@ export default function Footer() {
         <Link href="/" aria-label="The Sansun Residences, home"><Mark className="w-20" /></Link>
         <p>A river-mouth peninsula<br />Tangalle, Sri Lanka</p>
         <p>30 private homes<br />9 all-butler hotel suites</p>
-        <p className="grid content-start gap-1"><Link href="/#overview" className="hover:text-gold">Overview</Link><Link href="/#gallery" className="hover:text-gold">Gallery</Link><Link href="/developer" className="hover:text-gold">Developer</Link><Link href="/contact" className="hover:text-gold">Contact</Link></p>
+        <p className="grid content-start gap-1"><Link href="/residences" className="hover:text-gold">Residences</Link><Link href="/amenities" className="hover:text-gold">Amenities</Link><Link href="/gallery" className="hover:text-gold">Gallery</Link><Link href="/location" className="hover:text-gold">Location</Link><Link href="/developer" className="hover:text-gold">Developer</Link><Link href="/contact" className="hover:text-gold">Contact</Link></p>
         <div className="grid content-start gap-1">
           {SITE.address && <p>{SITE.address}</p>}
           {SITE.whatsapp && <a href={`https://wa.me/${SITE.whatsapp}`} className="hover:text-gold">WhatsApp</a>}
