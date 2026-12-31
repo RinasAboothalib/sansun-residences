@@ -2,6 +2,8 @@ import Image from "next/image";
 import AmenityCarousel from "@/components/AmenityCarousel";
 import Film from "@/components/Film";
 import Footer from "@/components/Footer";
+import Gallery from "@/components/Gallery";
+import { Location, Overview, Pricing, Progress } from "@/components/Sections";
 import Link from "next/link";
 import Motion from "@/components/Motion";
 import Plans from "@/components/Plans";
@@ -104,6 +106,8 @@ export default function Home() {
           </dl>
         </section>
 
+        <Overview />
+
         <section id="residences" className="px-[4vw] pt-[24vh] pb-[16vh]">
           <h2 data-rise className="display text-[clamp(2.6rem,6.4vw,6.6rem)]">
             <span className="block">Three bedrooms.</span>
@@ -141,6 +145,16 @@ export default function Home() {
         </section>
 
         <AmenityCarousel items={AMENITIES} />
+
+        <section id="gallery" className="scroll-mt-20 px-[4vw] py-[12vh]">
+          <p className="text-[11px] tracking-[.3em] text-shell/60 uppercase">Gallery</p>
+          <h2 data-rise className="display mt-6 mb-12 max-w-[18ch] text-[clamp(2.2rem,5vw,5rem)]">Look <span className="curve">closer</span></h2>
+          <Gallery />
+        </section>
+
+        <Location />
+        <Pricing />
+        <Progress />
 
         <section id="developer" className="bg-night px-[4vw] py-[18vh]">
           <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">

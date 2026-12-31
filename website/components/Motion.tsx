@@ -9,7 +9,7 @@ export default function Motion() {
     const mm = gsap.matchMedia();
     mm.add(MOTION, () => {
       // inertial smooth scrolling, driven by gsap's ticker so ScrollTrigger stays in sync
-      const lenis = new Lenis({ lerp: 0.08 });
+      const lenis = new Lenis({ lerp: 0.08, anchors: true });
       lenis.on("scroll", ScrollTrigger.update);
       const tick = (t: number) => lenis.raf(t * 1000);
       gsap.ticker.add(tick);
