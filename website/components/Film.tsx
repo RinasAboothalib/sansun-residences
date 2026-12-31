@@ -61,7 +61,7 @@ export default function Film() {
       // darker while small text crosses the bright facade, clear again once inside
       const ramp = (from: number, to: number) => gsap.utils.clamp(0, 1, (sf - from) / (to - from));
       b.globalAlpha = 0.46 * ramp(4, 24) * (1 - ramp(74, 88));
-      b.fillStyle = "#1c1916"; b.fillRect(0, 0, w, h);
+      b.fillStyle = "#000000"; b.fillRect(0, 0, w, h);
       b.globalAlpha = 1;
 
       // everything below the skyline is painted again in front of the wordmark
@@ -158,7 +158,7 @@ export default function Film() {
       </p>
       <canvas ref={front} className="absolute inset-0 size-full" />
       <div className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-night/80" />
-      <div id="veil" className="absolute inset-0 bg-cover bg-center opacity-0" style={{ backgroundImage: "linear-gradient(#1c1916b8,#1c1916b8),url(/img/room-blur.webp)" }} />
+      <div id="veil" className="absolute inset-0 bg-cover bg-center opacity-0" style={{ backgroundImage: "linear-gradient(#000000b8,#000000b8),url(/img/room-blur.webp)" }} />
     </div>
   );
 }
