@@ -1,14 +1,11 @@
 import Image from "next/image";
 import AmenityCarousel from "@/components/AmenityCarousel";
-import StackingCards from "@/components/StackingCards";
 import Film from "@/components/Film";
-import Mark from "@/components/Mark";
-import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import Link from "next/link";
 import Motion from "@/components/Motion";
 import Plans from "@/components/Plans";
 
-// where "Request an introduction" is sent; the guide still lists contact details as unconfirmed
-const INTRO_EMAIL = "";
 const PILLARS = [
   ["Privacy", "Private lifts, no public lobby, no signage."],
   ["Space", "Homes of 380–598 sqm, gardens up to 273 sqm."],
@@ -39,19 +36,12 @@ const AMENITIES = [
   ["p08-0", "Roof garden", "905 sqm open to the sky, for both ends of the day."],
   ["p10-2", "Rooftop club", "A 120 sqm function room with sunset views."],
 ];
-const PROJECTS = [
-  ["dev-odom", "Odom", "Phnom Penh"],
-  ["dev-katana2", "Katana II", "Kuala Lumpur"],
-  ["dev-katana-res", "The Katana Residences", "Kuala Lumpur"],
-  ["dev-landmark", "The Landmark", "Penang"],
-];
 
 export default function Home() {
   return (
     <>
       <Film />
-      <Nav />
-      <main className="relative z-10">
+      <main id="main-content" className="relative z-10">
         <div id="journey">
           <span id="top" />
           <div id="build" aria-hidden="true" className="h-[300vh] max-md:h-[220vh]" />
@@ -124,7 +114,7 @@ export default function Home() {
               <Plans />
               <div aria-hidden="true" className="relative mx-4 hidden h-px bg-shell/40 before:absolute before:-top-[3px] before:left-0 before:size-[7px] before:rounded-full before:bg-shell md:block" />
             </div>
-            <ul className="grid gap-4">
+            <ul id="rooms" className="grid gap-4 scroll-mt-24">
               {ROOMS.map(([img, name, note]) => (
                 <li key={img} className="border border-shell/25 bg-night/35 p-4">
                   <Image src={`/img/${img}.webp`} alt="" width={900} height={760} className="aspect-[5/4] w-full object-cover" />
@@ -155,30 +145,21 @@ export default function Home() {
         <section id="developer" className="bg-night px-[4vw] py-[18vh]">
           <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
             <h2 className="display text-[clamp(2.4rem,5.4vw,5.6rem)]">Built by people who <span className="curve">have done it before</span></h2>
-            <p className="max-w-[48ch] leading-relaxed text-shell/85">Katana Developments and Katana Asia, founded in 2004 and led by Sherman Lim, with work across Malaysia, Cambodia, Thailand and Sri Lanka. Architecture by ATTIC Studio, Singapore.</p>
+            <div>
+              <p className="max-w-[48ch] leading-relaxed text-shell/85">Katana Developments and Katana Asia, founded in 2004 and led by Sherman Lim, with work across Malaysia, Cambodia, Thailand and Sri Lanka. Architecture by ATTIC Studio, Singapore.</p>
+              <Link href="/developer" className="mt-8 inline-block border-b border-shell/50 pb-1 text-sm tracking-[.18em] uppercase transition-colors hover:border-gold hover:text-gold">See their work</Link>
+            </div>
           </div>
-          <StackingCards className="mx-auto mt-[8vh] max-w-[1040px]" top={88} items={PROJECTS.map(([img, name, city]) => ({
-            label: name, tag: city, title: name, description: `Delivered by Katana Developments in ${city}.`,
-            meta: [{ label: "City", value: city }, { label: "Developer", value: "Katana" }], image: { src: `/img/${img}.webp`, alt: name },
-          }))} />
         </section>
 
         <section id="invitation" className="bg-night px-[4vw] pb-[10vh] text-center">
           <p className="text-[11px] tracking-[.3em] text-shell/60 uppercase">By introduction</p>
           <h2 className="display mt-6 text-[clamp(2.6rem,7vw,7rem)]">Request an <span className="curve">introduction</span></h2>
           <p className="mx-auto mt-6 max-w-[34ch] leading-relaxed text-shell/85">Viewings are private and by appointment.</p>
-          <a href={INTRO_EMAIL ? `mailto:${INTRO_EMAIL}?subject=Introduction%20request` : "#invitation"} className="mt-10 inline-block rounded-full bg-shell px-8 py-3 text-night transition-colors hover:bg-gold">Request an introduction</a>
+          <Link href="/contact" className="mt-10 inline-block rounded-full bg-shell px-8 py-3 text-night transition-colors hover:bg-gold">Request an introduction</Link>
         </section>
 
-        <footer className="bg-night px-[4vw] pt-[8vh] pb-8">
-          <div className="grid gap-10 border-t border-shell/25 pt-10 text-sm leading-relaxed sm:grid-cols-3">
-            <Mark className="w-20" />
-            <p>A river-mouth peninsula<br />Tangalle, Sri Lanka</p>
-            <p>30 private homes<br />9 all-butler hotel suites</p>
-          </div>
-          <p aria-hidden="true" className="mt-[10vh] text-center text-[22.5vw] leading-[.8] font-medium tracking-[-.06em]">SANSUN</p>
-          <p className="mt-10 text-sm text-shell/70">© 2026 The Sansun Residences</p>
-        </footer>
+        <Footer />
       </main>
       <Motion />
     </>
