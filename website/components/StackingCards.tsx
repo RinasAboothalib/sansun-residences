@@ -95,7 +95,7 @@ function Card({ item, index, count, onBring, onOpen, zoom, shade }: { item: Stac
       onClick={() => onOpen(index)}
       onKeyDown={(e) => { if (e.key === "Enter") onOpen(index); }}
       onFocus={(e) => { if (e.target.matches(":focus-visible")) onBring(index); }}
-      className="@container relative flex cursor-zoom-in flex-col overflow-clip rounded-lg bg-[#0d0d0d] text-shell shadow-[0_0_0_1px_rgba(255,255,255,0.12),inset_0_1px_0_rgba(255,255,255,0.05),0_-12px_32px_-16px_rgba(0,0,0,0.9)]"
+      className="@container relative flex cursor-zoom-in flex-col overflow-clip rounded-lg bg-[#26221d] text-shell shadow-[0_0_0_1px_rgba(255,255,255,0.12),inset_0_1px_0_rgba(255,255,255,0.05),0_-12px_32px_-16px_rgba(0,0,0,0.9)]"
     >
       <div className="flex flex-1 flex-col">
         <button type="button" aria-label={`Open ${item.label}`} className="flex shrink-0 items-center gap-3 border-b border-white/10 px-5 text-left outline-none" style={{ height: HEAD }}>
@@ -152,7 +152,7 @@ function Detail({ item, onClose }: { item: StackingCardItem; onClose: () => void
         initial={{ opacity: 0, scale: 0.88, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.94, y: 20 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative grid w-full max-w-[1100px] cursor-default overflow-clip rounded-lg bg-[#0d0d0d] text-shell shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_40px_80px_-30px_rgba(0,0,0,0.9)] md:grid-cols-[1fr_1.25fr]"
+        className="relative grid w-full max-w-[1100px] cursor-default overflow-clip rounded-lg bg-[#26221d] text-shell shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_40px_80px_-30px_rgba(0,0,0,0.9)] md:grid-cols-[1fr_1.25fr]"
       >
         <div className="order-2 flex flex-col p-6 md:order-1 md:p-10">
           {item.tag && <p className="text-[11px] tracking-[.3em] text-shell/55 uppercase">{item.tag}</p>}

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-night: #000000;
+  --color-night: #1c1916;
   --color-shell: #f2ede4;
   --color-dune: #e8cdab;
   --color-gold: #d4ac3f;

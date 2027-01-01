@@ -57,7 +57,7 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
               initial={{ opacity: 0, scale: 0.9, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative grid w-full max-w-[980px] cursor-default overflow-clip rounded-lg bg-[#0d0d0d] text-shell shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_40px_80px_-30px_rgba(0,0,0,0.9)] md:grid-cols-[1fr_1.1fr]"
+              className="relative grid w-full max-w-[980px] cursor-default overflow-clip rounded-lg bg-[#26221d] text-shell shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_40px_80px_-30px_rgba(0,0,0,0.9)] md:grid-cols-[1fr_1.1fr]"
             >
               <div className="order-2 flex flex-col p-6 md:order-1 md:p-10">
                 <div className="flex items-center gap-4 text-[11px] tracking-[.3em] text-shell/60 uppercase">
@@ -71,7 +71,7 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
                 <p className="display mt-6 border-l border-gold pl-5 text-[clamp(1.2rem,1.7vw,1.5rem)] leading-snug text-shell/80">Delivered by Katana Developments in {p.city}.</p>
                 <dl className="mt-8 grid grid-cols-2 gap-px bg-white/12 text-sm">
                   {[["City", p.city], ["Developer", "Katana"], ["Developer since", "2004"], ["Led by", "Sherman Lim"]].map(([k, v]) => (
-                    <div key={k} className="bg-[#0d0d0d] p-4">
+                    <div key={k} className="bg-[#26221d] p-4">
                       <dt className="text-[11px] tracking-[.2em] text-shell/45 uppercase">{k}</dt>
                       <dd className="mt-1.5">{v}</dd>
                     </div>
