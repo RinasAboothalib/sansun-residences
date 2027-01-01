@@ -20,7 +20,7 @@ export default function Film() {
   const word = useRef<HTMLParagraphElement>(null);
 
   useGSAP(() => {
-    const bg = back.current!, fg = front.current!, text = word.current!;
+    const bg = back.current!, fg = front.current!, text = word.current!, sub = text.querySelector<HTMLElement>("[data-sub]")!;
     const b = bg.getContext("2d")!, f = fg.getContext("2d")!;
     const state = { frame: 0 };
     const images: HTMLImageElement[] = [];
@@ -71,6 +71,7 @@ export default function Film() {
       // before the build starts the name fills the empty sky, then fades as the first frames play
       const fade = i < BUILD ? 1 - gsap.utils.clamp(0, 1, state.frame / 14) : 0;
       text.style.opacity = inFront ? "1" : String(fade);
+      sub.style.opacity = i < BUILD ? "0" : "1"; // RESIDENCES stays hidden behind the trees until the tower is built
       if (fade) { // a phone is tall and narrow: the name fits the width, centred, and its foot is just behind the near palms
         const tallScreen = w < h;
         text.style.scale = tallScreen ? "1.2" : "1.9";
@@ -154,7 +155,7 @@ export default function Film() {
       <canvas ref={back} className="absolute inset-0 size-full bg-cover bg-[42%_0%]" style={{ backgroundImage: `url(${src(0)})` }} />
       {/* the line box is one cap-height tall, so the tower covers a fixed share of the letters */}
       <p ref={word} className="absolute inset-x-0 top-0 text-center text-[20vw] leading-[.72] font-serif font-normal tracking-[.24em] text-white opacity-0 transition-opacity duration-700 [text-shadow:0_2px_36px_rgba(20,30,50,.35)]">
-        <span className="block -translate-y-[45%] pr-[.24em]"><span className="relative inline-block">SANSUN<span className="absolute top-full right-0 max-sm:hidden mt-[.2em] -mr-[.8em] text-[.2em] leading-none font-sans font-medium tracking-[.8em] whitespace-nowrap">RESIDENCES</span></span></span>
+        <span className="block -translate-y-[45%] pr-[.24em]"><span className="relative inline-block">SANSUN<span data-sub className="absolute top-full right-0 transition-opacity duration-700 max-sm:hidden mt-[.2em] -mr-[.8em] text-[.2em] leading-none font-sans font-medium tracking-[.8em] whitespace-nowrap">RESIDENCES</span></span></span>
       </p>
       <canvas ref={front} className="absolute inset-0 size-full" />
       <div className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-night/80" />
