@@ -31,8 +31,8 @@ export default function Home() {
           <span id="top" />
           <div id="build" className="relative h-[300vh] max-md:h-[220vh]">
             <h1 className="sr-only">The Sansun Residences, Tangalle, Sri Lanka</h1>
-            <p data-drift="0.1" className="display absolute top-[85vh] left-[4vw] text-[clamp(2.6rem,6vw,6rem)]">Where the day begins <br className="max-md:hidden" />and ends <span className="curve">at home</span></p>
-            <div aria-label="The building in figures" role="group" className="absolute inset-x-0 top-[120vh] bottom-[10vh]">
+            <p data-drift="0.1" className="display absolute top-[112vh] left-[4vw] text-[clamp(2.6rem,6vw,6rem)]">Where the day begins <br className="max-md:hidden" />and ends <span className="curve">at home</span></p>
+            <div aria-label="The building in figures" role="group" className="absolute inset-x-0 top-[150vh] bottom-[10vh]">
               {FIGURES.map((f) => (
                 <div key={f.label} data-drift={f.drift} className={`absolute w-[38vw] border-l border-shell/50 pl-5 md:w-[17vw] ${f.place}`}>
                   <p className="flex items-baseline gap-2 font-serif text-[clamp(3.4rem,9vw,9rem)] leading-none tracking-[-.03em] tabular-nums">
