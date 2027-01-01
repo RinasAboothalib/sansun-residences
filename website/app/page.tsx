@@ -29,28 +29,22 @@ export default function Home() {
       <main id="main-content" className="relative z-10">
         <div id="journey">
           <span id="top" />
-          <div id="build" aria-hidden="true" className="h-[300vh] max-md:h-[220vh]" />
-          <div id="beat" aria-hidden="true" className="h-[80vh]" /> {/* then the name has the screen to itself for a moment */} {/* the name stands alone while the tower goes up */}
-          <section className="relative flex h-svh flex-col justify-end px-[4vw] pb-[5vh]">
+          <div id="build" className="relative h-[300vh] max-md:h-[220vh]">
             <h1 className="sr-only">The Sansun Residences, Tangalle, Sri Lanka</h1>
-            <div className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
-              <p className="display text-[clamp(2.6rem,6vw,6rem)]">Where the day begins <br className="max-md:hidden" />and ends <span className="curve">at home</span></p>
+            <p data-drift="0.1" className="display absolute top-[85vh] left-[4vw] text-[clamp(2.6rem,6vw,6rem)]">Where the day begins <br className="max-md:hidden" />and ends <span className="curve">at home</span></p>
+            <div aria-label="The building in figures" role="group" className="absolute inset-x-0 top-[120vh] bottom-[10vh]">
+              {FIGURES.map((f) => (
+                <div key={f.label} data-drift={f.drift} className={`absolute w-[38vw] border-l border-shell/50 pl-5 md:w-[17vw] ${f.place}`}>
+                  <p className="flex items-baseline gap-2 font-serif text-[clamp(3.4rem,9vw,9rem)] leading-none tracking-[-.03em] tabular-nums">
+                    <span data-count={f.value}>{f.value}</span>
+                    {f.unit && <span className="text-base tracking-normal">{f.unit}</span>}
+                  </p>
+                  <p className="mt-4 text-sm leading-snug">{f.label}</p>
+                </div>
+              ))}
             </div>
-            <a href="#vision" aria-label="Scroll to the vision" className="absolute bottom-[3vh] left-1/2 grid size-10 -translate-x-1/2 place-items-center rounded-full border border-shell/50 transition-colors hover:bg-shell hover:text-night max-md:hidden">↓</a>
-          </section>
-
-          <section className="relative h-[230vh]" aria-label="The building in figures">
-            {FIGURES.map((f) => (
-              <div key={f.label} data-drift={f.drift} className={`absolute w-[38vw] border-l border-shell/50 pl-5 md:w-[17vw] ${f.place}`}>
-                <p className="flex items-baseline gap-2 font-serif text-[clamp(3.4rem,9vw,9rem)] leading-none tracking-[-.03em] tabular-nums">
-                  <span data-count={f.value}>{f.value}</span>
-                  {f.unit && <span className="text-base tracking-normal">{f.unit}</span>}
-                </p>
-                <p className="mt-4 text-sm leading-snug">{f.label}</p>
-              </div>
-            ))}
-          </section>
-
+          </div>
+          <div id="beat" aria-hidden="true" className="h-[80vh]" /> {/* then the name has the screen to itself for a moment */} {/* the name stands alone while the tower goes up */}
           <section id="location" className="px-[4vw] pb-[70vh]">
             <p data-rise className="display max-w-[24ch] text-[clamp(2rem,4.6vw,4.6rem)] leading-[1.08] md:ml-[14vw]">
               <span className="block">Oceanfront pool, rooftop club,</span>
